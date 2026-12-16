@@ -1,0 +1,62 @@
+# --- Dependencias y build ---
+/node_modules
+/.next/
+/out/
+/build/
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Variables de entorno (nunca al repo; solo la plantilla sin secretos) ---
+.env
+.env.*
+!.env.example
+
+# --- Terraform: estado, planes y variables pueden contener secretos ---
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.json
+tfplan
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+crash.log
+crash.*.log
+.terraformrc
+terraform.rc
+
+# --- Credenciales, llaves y certificados ---
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*credentials*.json
+*service-account*.json
+*-sa-key.json
+application_default_credentials.json
+.npmrc
+.netrc
+
+# --- SO, editores y logs ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
+npm-debug.log*
+
+# --- Claude Code (configuración local) ---
+.claude/settings.local.json
+.superpowers/
