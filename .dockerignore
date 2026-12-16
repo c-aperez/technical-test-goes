@@ -1,0 +1,58 @@
+# Dependencias
+node_modules
+
+# Variables de entorno
+**/.env
+**/.env.*
+
+# Terraform
+**/.terraform
+**/*.tf
+**/*.tf.json
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+**/*.tfplan.json
+**/tfplan
+**/*.tfvars
+**/*.tfvars.json
+**/.terraform.lock.hcl
+**/crash.log
+**/crash.*.log
+**/.terraformrc
+**/terraform.rc
+
+# Credenciales y llaves
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.crt
+**/*.cer
+**/*.jks
+**/*.keystore
+**/id_rsa*
+**/id_ed25519*
+**/*credentials*.json
+**/*service-account*.json
+**/key.json
+**/*-key.json
+**/*_key.json
+**/account.json
+**/application_default_credentials.json
+**/.npmrc
+**/.netrc
+
+# Repositorio, docs y herramientas locales
+.git
+.gitignore
+.dockerignore
+Dockerfile
+README.md
+docs
+.claude
+.superpowers
+.vscode
+.idea
+**/.DS_Store
+**/*.log
