@@ -1,0 +1,64 @@
+name: Deploy to Cloud Run
+
+on:
+    push:
+        branches:
+            - main
+
+permissions:
+    contents: read
+    id-token: write
+
+concurrency:
+    group: deploy-main
+    cancel-in-progress: false
+
+jobs:
+    deploy:
+        name: Build, Push and Deploy
+        runs-on: ubuntu-latest
+        environment: production
+        env:
+            PROJECT_ID: "${{ vars.GCP_PROJECT_ID }}"
+            REGION: "${{ vars.GCP_REGION }}"
+            SERVICE_NAME: "tramites-api"
+            IMAGE_URI: "${{ vars.AR_REPO }}/tramites-api"
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Autenticación en GCP
+              uses: google-github-actions/auth@v3
+              with:
+                  workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+                  service_account: ${{ vars.DEPLOYER_SA }}
+
+            - name: Setup gcloud CLI
+              uses: google-github-actions/setup-gcloud@v3
+
+            - name: Configure Docker for Artifact Registry
+              run: gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
+
+            - name: Build and push
+              run: |
+                  IMAGE="${{ env.IMAGE_URI }}:${{ github.sha }}"
+                  docker build -t "${IMAGE}" .
+                  docker push "${IMAGE}"
+
+            - name: Actualización de servicio de Cloud Run
+              run: |
+                  gcloud run services update "${{ env.SERVICE_NAME }}" \
+                    --region="${{ env.REGION }}" \
+                    --project="${{ env.PROJECT_ID }}" \
+                    --image="${{ env.IMAGE_URI }}:${{ github.sha }}"
+
+            - name: Prueba de integración (/health)
+              run: |
+                  SERVICE_URL=$(gcloud run services describe "${{ env.SERVICE_NAME }}" \
+                    --region="${{ env.REGION }}" \
+                    --project="${{ env.PROJECT_ID }}" \
+                    --format="value(status.url)")
+
+                  echo "Validación de servicio: ${SERVICE_URL}/health"
+                  curl --fail --silent --show-error --retry 3 --retry-delay 5 "${SERVICE_URL}/health"
+                  echo ""
