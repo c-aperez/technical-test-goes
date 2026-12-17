@@ -80,6 +80,12 @@ resource "google_project_iam_member" "drift_viewer" {
   member  = "serviceAccount:${google_service_account.drift_checker.email}"
 }
 
+resource "google_project_iam_member" "drift_security_reviewer" {
+  project = var.project_id
+  role    = "roles/iam.securityReviewer"
+  member  = "serviceAccount:${google_service_account.drift_checker.email}"
+}
+
 resource "google_storage_bucket_iam_member" "drift_state_reader" {
   bucket = var.state_bucket_name
   role   = "roles/storage.objectViewer"
