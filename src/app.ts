@@ -6,6 +6,7 @@ const tramites = new Map([
   ["TRM-0002", { estado: "en_revision", actualizado: "2026-12-12T09:15:00Z" }],
   ["TRM-0003", { estado: "aprobado", actualizado: "2026-12-14T11:30:00Z" }],
   ["TRM-0004", { estado: "rechazado", actualizado: "2026-12-15T16:45:00Z" }],
+  ["TRM-0005", { estado: "cancelado", actualizado: "2026-12-16T16:45:00Z" }],
 ]);
 
 function json(res: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}) {
