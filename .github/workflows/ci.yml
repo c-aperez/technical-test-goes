@@ -1,0 +1,47 @@
+name: CI
+
+on:
+    pull_request:
+        branches:
+            - main
+
+permissions:
+    contents: read
+
+jobs:
+    app:
+        name: Build and test
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Build Docker image
+              run: docker build .
+
+    terraform:
+        name: Terraform
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Setup Terraform
+              uses: hashicorp/setup-terraform@v3
+              with:
+                  terraform_version: "1.15.7"
+
+            - name: Formateo de código terraform
+              run: terraform fmt -check -recursive
+
+            - name: Validación de modulo raiz
+              working-directory: terraform
+              run: |
+                  terraform init -backend=false
+                  terraform validate
+
+            - name: Validación de modulo bootstrap
+              working-directory: terraform/bootstrap
+              run: |
+                  terraform init -backend=false
+                  terraform validate
