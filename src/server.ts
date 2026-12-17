@@ -1,6 +1,11 @@
 import { createServer } from "node:http";
 import { app } from "./app.ts";
 
+if (!process.env.API_KEY) {
+  console.error("API_KEY no está definida");
+  process.exit(1);
+}
+
 const port = Number(process.env.PORT) || 8080;
 
 const server = createServer(app).listen(port, () => {
